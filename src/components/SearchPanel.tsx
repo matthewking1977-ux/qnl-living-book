@@ -4,6 +4,7 @@ import { setScrollLocked } from '../lib/scroll'
 import { VoiceButton } from './VoiceButton'
 import { usePick, useT } from '../lib/i18n'
 import { useLang } from '../lib/dir'
+import { FILTER_TYPE, requireQuery, resultsAction } from '../lib/search'
 
 const FILTERS = ['filterBooks', 'filterResearch', 'filterEvents', 'filterHeritage'] as const
 
@@ -12,8 +13,8 @@ export const openSearch = () => window.dispatchEvent(new Event('qnl:search'))
 
 /**
  * Full-screen search, one tap from the header on every screen (and "/" on desktop),
- * so regular visitors never have to go through the book. Not wired to a search
- * backend in this concept.
+ * so regular visitors never have to go through the book. Submitting opens Concept 1's
+ * results page: two labelled groups, "On qnl.qa" and "In the collections".
  */
 export function SearchPanel() {
   const t = useT()
@@ -92,12 +93,14 @@ export function SearchPanel() {
           </button>
         </div>
 
-        <form role="search" className="mt-[12vh]" onSubmit={(e) => e.preventDefault()}>
+        <form role="search" className="mt-[12vh]" method="get" action={resultsAction(lang)} onSubmit={requireQuery}>
+          {filter && <input type="hidden" name="type" value={FILTER_TYPE[filter]} />}
           <label htmlFor="q-panel" className="label text-white/70">{t('searchLibrary')}</label>
           <div className="mt-4 flex items-center gap-2 border-b border-white/40 pb-2 focus-within:border-white">
             <input
               ref={input}
               id="q-panel"
+              name="q"
               type="search"
               value={q}
               onChange={(e) => setQ(e.target.value)}
@@ -132,7 +135,8 @@ export function SearchPanel() {
             </button>
           ))}
         </div>
-        <p className="mt-8 hidden text-[13px] text-white/55 md:block">
+        <p className="mt-6 text-[13px] text-white/70">{t('searchGroups')}</p>
+        <p className="mt-4 hidden text-[13px] text-white/55 md:block">
           {t('slashTip1')} <kbd className="rounded border border-white/30 px-1.5 py-0.5 font-sans text-white/80">/</kbd> {t('slashTip2')}
         </p>
       </div>

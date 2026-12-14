@@ -30,6 +30,7 @@ export const strings = {
   filterResearch: { en: 'Research', ar: 'الأبحاث' },
   filterEvents: { en: 'Events', ar: 'الفعاليات' },
   filterHeritage: { en: 'Heritage', ar: 'التراث' },
+  searchGroups: { en: 'Results open in two groups: On qnl.qa, and In the collections.', ar: 'تظهر النتائج في مجموعتين: على موقع المكتبة، وفي المجموعات.' },
   slashTip1: { en: 'Tip: press', ar: 'نصيحة: اضغط' },
   slashTip2: { en: 'anywhere on the site to search.', ar: 'في أي مكان من الموقع للبحث.' },
   voiceStart: { en: 'Search by voice', ar: 'البحث بالصوت' },

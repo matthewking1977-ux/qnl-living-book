@@ -224,6 +224,11 @@
     "en": "Close",
     "ar": "إغلاق"
   },
+  "UI.searchGroups": {
+    "source": "src/data/strings.ts › searchGroups",
+    "en": "Results open in two groups: On qnl.qa, and In the collections.",
+    "ar": "تظهر النتائج في مجموعتين: على موقع المكتبة، وفي المجموعات."
+  },
   "UI.slashTip1": {
     "source": "src/data/strings.ts › slashTip1",
     "en": "Tip: press",

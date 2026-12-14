@@ -4,6 +4,7 @@ import { lerp, smoothstep } from '../lib/easing'
 import { VoiceButton } from './VoiceButton'
 import { usePick, useT } from '../lib/i18n'
 import { useLang } from '../lib/dir'
+import { FILTER_TYPE, requireQuery, resultsAction } from '../lib/search'
 
 export interface SearchMorphHandle {
   /** m: 0 book … 1 search bar. Transform and opacity only. */
@@ -16,7 +17,8 @@ const FILTERS = ['filterBooks', 'filterResearch', 'filterEvents', 'filterHeritag
  * The search bar the book turns into. The white pill starts at roughly the
  * closed book's footprint (narrow and tall) and widens to full size while the
  * book fades out underneath; the field and chips fade in once it has its shape.
- * Not wired to a search backend in this concept.
+ * Submitting opens Concept 1's results page: two labelled groups, "On qnl.qa" and
+ * "In the collections".
  */
 export const SearchMorph = forwardRef<SearchMorphHandle, { active: boolean }>(function SearchMorph({ active }, ref) {
   const t = useT()
@@ -50,7 +52,8 @@ export const SearchMorph = forwardRef<SearchMorphHandle, { active: boolean }>(fu
       aria-hidden={!active}
     >
       <div className="w-full max-w-[760px] -translate-y-[4vh]">
-        <form role="search" className="group relative h-16 md:h-[72px]" onSubmit={(e) => e.preventDefault()}>
+        <form role="search" className="group relative h-16 md:h-[72px]" method="get" action={resultsAction(lang)} onSubmit={requireQuery}>
+          {filter && <input type="hidden" name="type" value={FILTER_TYPE[filter]} />}
           {/* the one permitted blur, behind the bar */}
           <div ref={pill} className="absolute inset-0 rounded-full bg-white shadow-[0_24px_80px_rgba(0,0,0,.55)] backdrop-blur-md transition-shadow duration-300 ease-(--ease-ui) group-focus-within:shadow-[0_0_0_3px_rgba(255,255,255,.5),0_24px_80px_rgba(0,0,0,.55)]" />
           <div ref={content} className="relative flex h-full items-center gap-2 ps-6 pe-2 md:ps-8">
@@ -58,6 +61,7 @@ export const SearchMorph = forwardRef<SearchMorphHandle, { active: boolean }>(fu
             <input
               ref={field}
               id="q"
+              name="q"
               type="search"
               tabIndex={tab}
               placeholder={p(ui.searchPlaceholder.en, ui.searchPlaceholder.ar)}

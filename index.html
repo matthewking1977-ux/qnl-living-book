@@ -10,9 +10,73 @@
     <link rel="preload" as="image" type="image/avif"
       imagesrcset="/img/interior-640.avif 640w, /img/interior-1280.avif 1280w, /img/interior-1920.avif 1920w"
       imagesizes="100vw" />
+    <script>
+      // Hide the no-JavaScript fallback while the app starts. If the app has not replaced it
+      // after 6 s (a script failed to load or crashed), show the fallback again.
+      document.documentElement.classList.add('js')
+      setTimeout(function () { if (document.getElementById('fallback')) document.documentElement.classList.remove('js') }, 6000)
+    </script>
+    <style>
+      .js #fallback { display: none }
+      #fallback { min-height: 100vh; background: #0b0b0b; color: #fff; font: 16px/1.5 Roboto, system-ui, sans-serif; padding: 32px 16px }
+      #fallback section { max-width: 720px; margin: 0 auto 48px }
+      #fallback h1 { font: 400 clamp(28px, 6vw, 44px)/1.15 'Playfair Display', Georgia, serif; margin: 0 0 8px }
+      #fallback p { margin: 0 0 16px; color: rgba(255, 255, 255, .75) }
+      #fallback form { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 8px }
+      #fallback label { flex-basis: 100%; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .7) }
+      #fallback input { flex: 1 1 240px; min-height: 48px; padding: 0 16px; border: 1px solid rgba(255, 255, 255, .5); border-radius: 999px; background: transparent; color: #fff; font: inherit }
+      #fallback button { min-height: 48px; padding: 0 24px; border: 0; border-radius: 999px; background: #fff; color: #0b0b0b; font: 500 15px Roboto, system-ui, sans-serif; cursor: pointer }
+      #fallback ul { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); border-top: 1px solid rgba(255, 255, 255, .3) }
+      #fallback li a { display: block; min-height: 44px; padding: 16px 0; color: #fff; font-weight: 500; text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, .3) }
+      #fallback a:hover, #fallback a:focus-visible { text-decoration: underline }
+      #fallback :focus-visible { outline: 2px solid #fff; outline-offset: 2px }
+      #fallback [lang='ar'] { font-family: 'Noto Sans Arabic', Tahoma, sans-serif }
+      #fallback [lang='ar'] h1 { font-family: 'Noto Sans Arabic', Tahoma, sans-serif; font-weight: 500 }
+      #fallback [lang='ar'] label { letter-spacing: 0; text-transform: none }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Shown when JavaScript is off or the app fails to start. React replaces it on start. -->
+      <main id="fallback">
+        <section aria-labelledby="fb-en">
+          <h1 id="fb-en">Qatar National Library</h1>
+          <p>Homepage concept: The Living Book. The animated book needs JavaScript; the essentials are here.</p>
+          <form role="search" aria-label="Search the library" method="get" action="https://qnl-search-first.vercel.app/search">
+            <label for="fb-q">Search the library</label>
+            <input id="fb-q" name="q" type="search" autocomplete="off" required />
+            <button type="submit">Search</button>
+          </form>
+          <p>Results open in two groups: On qnl.qa, and In the collections.</p>
+          <nav aria-label="Services">
+            <ul>
+              <li><a href="https://qnl-search-first.vercel.app/item/sv-membership">Become a member</a></li>
+              <li><a href="https://qnl-search-first.vercel.app/item/sv-study">Book a study space</a></li>
+              <li><a href="https://qnl-search-first.vercel.app/item/pg-visit">Visit us</a></li>
+              <li><a href="https://qnl-search-first.vercel.app/item/sv-ask">Ask a librarian</a></li>
+            </ul>
+          </nav>
+        </section>
+        <section lang="ar" dir="rtl" aria-labelledby="fb-ar">
+          <h1 id="fb-ar">مكتبة قطر الوطنية</h1>
+          <p>تصوّر الصفحة الرئيسية: الكتاب الحي. يحتاج الكتاب المتحرك إلى JavaScript، وتجد هنا الأساسيات.</p>
+          <form role="search" aria-label="ابحث في المكتبة" method="get" action="https://qnl-search-first.vercel.app/ar/search">
+            <label for="fb-q-ar">ابحث في المكتبة</label>
+            <input id="fb-q-ar" name="q" type="search" autocomplete="off" required />
+            <button type="submit">بحث</button>
+          </form>
+          <p>تظهر النتائج في مجموعتين: على موقع المكتبة، وفي المجموعات.</p>
+          <nav aria-label="الخدمات">
+            <ul>
+              <li><a href="https://qnl-search-first.vercel.app/ar/item/sv-membership">انضم إلى المكتبة</a></li>
+              <li><a href="https://qnl-search-first.vercel.app/ar/item/sv-study">احجز مساحة للدراسة</a></li>
+              <li><a href="https://qnl-search-first.vercel.app/ar/item/pg-visit">زُرنا</a></li>
+              <li><a href="https://qnl-search-first.vercel.app/ar/item/sv-ask">اسأل أمين المكتبة</a></li>
+            </ul>
+          </nav>
+        </section>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
